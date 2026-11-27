@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport meta tag: required so the media query works on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pyrisse's shop</title>
+  <meta name="description" content="Pyrisse's shop – handmade candles, ceramics, bags and gifts. Browse the collection and place your order online.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕯️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Pyrisse's shop – back to top">
+        <span class="logo-mark" aria-hidden="true">🕯️</span>
+        <span>Pyrisse's shop</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#how">How to order</a></li>
+          <li><a href="#order">Order</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- JavaScript interaction #1: dark-mode button -->
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">🌙</button>
+        <button class="cart-btn" id="cart-open" type="button" aria-label="Open cart">
+          🛒 <span class="cart-label">Cart</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO + GREETING ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Handmade in small batches</p>
+          <h1 id="hero-title">Welcome to <span class="accent">Pyrisse's shop</span></h1>
+          <!-- JavaScript interaction #2: personalised greeting -->
+          <p class="greeting" id="greeting" aria-live="polite">Hello there!</p>
+          <p class="lead">Candles, ceramics, bags and little gifts, made with care and delivered to your door.</p>
+
+          <form class="greet-form" id="greet-form">
+            <label for="visitor-name" class="sr-only">Your name</label>
+            <input id="visitor-name" type="text" placeholder="Your name" maxlength="24" autocomplete="given-name">
+            <button class="btn btn-ghost" type="submit">Greet me</button>
+          </form>
+
+          <div class="hero-cta">
+            <a class="btn" href="#projects">Shop the collection</a>
+            <a class="btn btn-ghost" href="#about">Our story</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="blob">🕯️</div>
+          <span class="float f1">☕</span>
+          <span class="float f2">👜</span>
+          <span class="float f3">🎁</span>
+          <span class="float f4">🪴</span>
+        </div>
+      </div>
+
+      <ul class="container stats" aria-label="Shop highlights">
+        <li><strong data-count="1200">0</strong><span>Happy customers</span></li>
+        <li><strong data-count="10">0</strong><span>Handmade products</span></li>
+        <li><strong data-count="4">0</strong><span>Years crafting</span></li>
+        <li><strong data-count="5">0</strong><span>Star average ★</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">A tiny shop with a big heart</h2>
+          <p>Pyrisse's shop started on a kitchen table with a single pot of soy wax and a lot of curiosity. Today it is a small studio that makes every item by hand, one batch at a time.</p>
+          <p>We use natural materials, reusable packaging and local suppliers whenever we can. Nothing is mass produced, so every piece is a little bit different, just like the person who will use it.</p>
+          <a class="btn" href="#contact">Say hello</a>
+        </div>
+        <ul class="value-list">
+          <li><span aria-hidden="true">🌿</span><div><h3>Natural materials</h3><p>Soy wax, cotton, clay and recycled paper.</p></div></li>
+          <li><span aria-hidden="true">🤲</span><div><h3>100% handmade</h3><p>Poured, painted and stitched by us.</p></div></li>
+          <li><span aria-hidden="true">📦</span><div><h3>Careful packing</h3><p>Plastic-free and gift-ready.</p></div></li>
+          <li><span aria-hidden="true">💬</span><div><h3>Friendly support</h3><p>Real people reply to every message.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS (the products) ============ -->
+    <section class="section alt" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <p class="eyebrow">Projects</p>
+        <h2 id="projects-title">Our projects: the handmade collection</h2>
+        <p class="section-intro">Every product is one of our small projects. Filter, search and add your favourites to the cart.</p>
+
+        <div class="toolbar">
+          <div class="filters" id="filters" role="group" aria-label="Filter products by category"></div>
+          <label class="search">
+            <span class="sr-only">Search products</span>
+            <input id="search" type="search" placeholder="🔍 Search products…">
+          </label>
+        </div>
+
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div class="product-grid" id="product-grid">
+          <noscript>Please enable JavaScript to see the products and place an order.</noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW TO ORDER ============ -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <p class="eyebrow">Simple &amp; quick</p>
+        <h2 id="how-title">How to order</h2>
+        <ol class="steps">
+          <li><span class="step-num">1</span><h3>Pick your favourites</h3><p>Browse the projects and tap “Add to cart”.</p></li>
+          <li><span class="step-num">2</span><h3>Review your cart</h3><p>Change quantities or remove items any time.</p></li>
+          <li><span class="step-num">3</span><h3>Fill in the order form</h3><p>Tell us where to send it and how you'll pay.</p></li>
+          <li><span class="step-num">4</span><h3>We craft &amp; ship</h3><p>You'll get a confirmation and we'll message you.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section alt" aria-labelledby="reviews-title">
+      <div class="container">
+        <p class="eyebrow">Kind words</p>
+        <h2 id="reviews-title">What customers say</h2>
+        <div class="reviews">
+          <blockquote>
+            <p>“The lavender candle makes my whole room smell like a spa. I already ordered two more!”</p>
+            <footer>— Mika, Quezon City</footer>
+          </blockquote>
+          <blockquote>
+            <p>“My hand-painted mug arrived wrapped so beautifully I almost didn't want to open it.”</p>
+            <footer>— Jon, Cebu</footer>
+          </blockquote>
+          <blockquote>
+            <p>“The gift box was the perfect birthday surprise. Fast delivery, too.”</p>
+            <footer>— Aira, Davao</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ORDER FORM ============ -->
+    <section class="section" id="order" aria-labelledby="order-title">
+      <div class="container">
+        <p class="eyebrow">Checkout</p>
+        <h2 id="order-title">Place your order</h2>
+        <p class="section-intro">Fill in your details and we'll confirm your order right away.</p>
+
+        <div class="order-layout">
+          <form id="order-form" class="card form" novalidate>
+            <div class="field">
+              <label for="o-name">Full name</label>
+              <input id="o-name" name="name" type="text" required autocomplete="name">
+              <small class="error" data-error-for="o-name"></small>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="o-phone">Mobile number</label>
+                <input id="o-phone" name="phone" type="tel" required inputmode="tel" placeholder="09XX XXX XXXX" autocomplete="tel">
+                <small class="error" data-error-for="o-phone"></small>
+              </div>
+              <div class="field">
+                <label for="o-email">Email (optional)</label>
+                <input id="o-email" name="email" type="email" autocomplete="email">
+                <small class="error" data-error-for="o-email"></small>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>How do you want to receive it?</legend>
+              <label class="radio"><input type="radio" name="delivery" value="delivery" checked> 🚚 Delivery (₱80, free over ₱1,500)</label>
+              <label class="radio"><input type="radio" name="delivery" value="pickup"> 🏠 Pick-up (free)</label>
+            </fieldset>
+
+            <div class="field" id="address-field">
+              <label for="o-address">Delivery address</label>
+              <textarea id="o-address" name="address" rows="3" autocomplete="street-address"></textarea>
+              <small class="error" data-error-for="o-address"></small>
+            </div>
+
+            <div class="field">
+              <label for="o-payment">Payment method</label>
+              <select id="o-payment" name="payment">
+                <option>Cash on delivery / pick-up</option>
+                <option>GCash</option>
+                <option>Bank transfer</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="o-notes">Notes or gift message (optional)</label>
+              <textarea id="o-notes" name="notes" rows="2"></textarea>
+            </div>
+
+            <button class="btn btn-block" type="submit">Place order</button>
+            <p class="hint">This is a demo shop: no real payment is taken.</p>
+          </form>
+
+          <aside class="card summary" aria-labelledby="summary-title">
+            <h3 id="summary-title">Order summary</h3>
+            <ul id="summary-list" class="summary-list"></ul>
+            <dl class="totals">
+              <div><dt>Subtotal</dt><dd id="sum-subtotal">₱0</dd></div>
+              <div><dt>Delivery</dt><dd id="sum-delivery">₱0</dd></div>
+              <div class="grand"><dt>Total</dt><dd id="sum-total">₱0</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section alt" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <details>
+          <summary>How long does delivery take?</summary>
+          <p>Most orders ship within 2–3 days and arrive in 3–7 days depending on your location.</p>
+        </details>
+        <details>
+          <summary>Can I customise a gift box?</summary>
+          <p>Yes! Add your wishes in the notes field of the order form and we'll message you to confirm.</p>
+        </details>
+        <details>
+          <summary>What payment methods do you accept?</summary>
+          <p>Cash on delivery or pick-up, GCash, and bank transfer.</p>
+        </details>
+        <details>
+          <summary>Can I return an item?</summary>
+          <p>If something arrives damaged, send us a photo within 3 days and we'll replace it.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Let's talk</h2>
+          <p>Questions, custom orders or just want to say hi? Send us a message.</p>
+          <address class="contact-list">
+            <p>📍 Metro Manila, Philippines</p>
+            <p>📧 <a href="mailto:hello@pyrisses-shop.example">hello@pyrisses-shop.example</a></p>
+            <p>📞 <a href="tel:+639000000000">+63 900 000 0000</a></p>
+            <p>🕘 Mon–Sat, 9am–6pm</p>
+          </address>
+
+          <!-- BONUS: calls the /hello route of the Express server with fetch() -->
+          <div class="api-box">
+            <h3>Bonus: server check</h3>
+            <button class="btn btn-ghost" id="hello-btn" type="button">Call /hello</button>
+            <p id="hello-result" aria-live="polite">Not called yet.</p>
+          </div>
+        </div>
+
+        <form class="card form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="c-name">Your name</label>
+            <input id="c-name" type="text" required>
+            <small class="error" data-error-for="c-name"></small>
+          </div>
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input id="c-email" type="email" required>
+            <small class="error" data-error-for="c-email"></small>
+          </div>
+          <div class="field">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" rows="5" required></textarea>
+            <small class="error" data-error-for="c-message"></small>
+          </div>
+          <button class="btn btn-block" type="submit">Send message</button>
+          <p class="hint" id="contact-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Pyrisse's shop. Made with ♥ and a lot of wax.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your cart</h2>
+      <button class="icon-btn" id="cart-close" type="button" aria-label="Close cart">✕</button>
+    </div>
+    <ul class="cart-list" id="cart-list"></ul>
+    <div class="drawer-foot">
+      <p class="drawer-total"><span>Subtotal</span><strong id="drawer-subtotal">₱0</strong></p>
+      <a class="btn btn-block" id="checkout-link" href="#order">Checkout</a>
+      <button class="btn btn-ghost btn-block" id="clear-cart" type="button">Clear cart</button>
+    </div>
+  </aside>
+
+  <!-- ============ ORDER CONFIRMATION ============ -->
+  <dialog id="confirm-dialog">
+    <h2>🎉 Order placed!</h2>
+    <p id="confirm-text"></p>
+    <button class="btn" id="confirm-close" type="button">Keep shopping</button>
+  </dialog>
+
+  <!-- Toast for small messages -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
